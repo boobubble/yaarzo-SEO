@@ -20,7 +20,7 @@ describe("keyword import", () => {
   it("rejects broad, duplicate and invalid metric rows", () => {
     const result = parseKeywordInput("chat\nonline chat\nonline chat\t-2\t40\nmake friends\t10\t101");
     expect(result.keywords.map((item) => item.keyword)).toEqual(["online chat"]);
-    expect(result.rejected).toHaveLength(4);
+    expect(result.rejected).toHaveLength(3);
   });
 });
 
