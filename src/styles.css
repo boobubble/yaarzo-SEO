@@ -113,3 +113,18 @@ h1 { font-size: clamp(28px, 4vw, 36px); margin: 9px 0 5px; letter-spacing: -.04e
 .method-note, .empty-state { margin: 14px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
 @media (max-width: 900px) { .research-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .research-workspace { padding: 15px; } .cluster-grid { grid-template-columns: 1fr; } .cluster-card li { flex-direction: column; gap: 3px; } }
+
+/* Research cluster -> page candidate planner */
+.candidate-action-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.candidate-action-row > span { color: var(--muted); font-size: 10px; }
+.candidate-plan { margin-top: 18px; padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: #0b0d1c; }
+.candidate-plan-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.candidate-plan-heading h3 { margin: 5px 0 0; font: 600 17px "Space Grotesk"; }
+.candidate-list { display: grid; gap: 8px; }
+.candidate-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: #111428; }
+.candidate-main { display: grid; gap: 5px; min-width: 0; }
+.candidate-main strong { color: #e5e2f8; font-size: 12px; }
+.candidate-main > span { color: var(--muted); font-size: 10px; }
+.candidate-meta { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.candidate-meta > span:not(.phase-state) { color: #a9aac2; font-size: 9px; }
+@media (max-width: 700px) { .candidate-row { align-items: flex-start; flex-direction: column; } .candidate-meta { justify-content: flex-start; } .candidate-plan-heading { align-items: flex-start; flex-direction: column; } }

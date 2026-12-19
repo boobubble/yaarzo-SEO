@@ -13,6 +13,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { runKeywordResearch, type KeywordResearchResult } from "../lib/seo-agent/keyword-research";
+import { planCandidatesFromClusters } from "../lib/seo-agent/research-to-candidates";
+import type { SeoCandidatePlan } from "../lib/seo-agent/candidate-planner";
 
 export const Route = createFileRoute("/")({
   component: DashboardPage,
@@ -59,7 +61,13 @@ function DashboardPage() {
   const [marketCode, setMarketCode] = useState("IN");
   const [result, setResult] = useState<KeywordResearchResult | null>(null);
   const [hasRun, setHasRun] = useState(false);
+  const [candidatePlan, setCandidatePlan] = useState<SeoCandidatePlan | null>(null);
   const selectedMarket = markets.find((market) => market.code === marketCode) ?? markets[0];
+
+  function createPageCandidates() {
+    if (!result) return;
+    setCandidatePlan(planCandidatesFromClusters(result.clusters));
+  }
 
   function analyzeKeywords() {
     const next = runKeywordResearch(keywordText, {
@@ -68,6 +76,7 @@ function DashboardPage() {
       locale: selectedMarket.locale,
     });
     setResult(next);
+    setCandidatePlan(null);
     setHasRun(true);
   }
 
@@ -192,6 +201,49 @@ function DashboardPage() {
                   <strong>Rows not imported</strong>
                   {result.rejected.map((item, index) => <p key={`${item.value}-${index}`}>{item.value || "(blank)"} — {item.reason}</p>)}
                 </div>
+              )}
+              <div className="candidate-action-row">
+                <button className="primary-action" type="button" onClick={createPageCandidates} disabled={result.clusters.length === 0}>
+                  <Layers3 size={16} /> Create page candidates
+                </button>
+                <span>Creates one proposal per keyword cluster. Nothing is approved or published.</span>
+              </div>
+              {candidatePlan && (
+                <section className="candidate-plan" aria-live="polite">
+                  <div className="candidate-plan-heading">
+                    <div><div className="eyebrow">PHASE 02 / PAGE OPPORTUNITIES</div><h3>Page candidate plan</h3></div>
+                    <span className="phase-state ready">{candidatePlan.selectedCount} proposals</span>
+                  </div>
+                  <div className="results-summary">
+                    <div><strong>{candidatePlan.selectedCount}</strong><span>selected</span></div>
+                    <div><strong>{candidatePlan.rejected.length}</strong><span>rejected</span></div>
+                    <div><strong>{candidatePlan.requestedLimit.toLocaleString()}</strong><span>inventory cap</span></div>
+                  </div>
+                  {candidatePlan.candidates.length > 0 ? (
+                    <div className="candidate-list">
+                      {candidatePlan.candidates.map((candidate) => (
+                        <article className="candidate-row" key={candidate.planningKey}>
+                          <div className="candidate-main">
+                            <strong>{candidate.keyword}</strong>
+                            <span>{candidate.topic} · {candidate.searchIntent} · {candidate.market.countryCode ?? candidate.market.scope} · {candidate.market.locale}</span>
+                          </div>
+                          <div className="candidate-meta">
+                            <span>{candidate.monthlySearches !== undefined ? `${candidate.monthlySearches.toLocaleString()} searches/mo` : "Volume unknown"}</span>
+                            <span>{candidate.difficulty !== undefined ? `KD ${candidate.difficulty}` : "KD unknown"}</span>
+                            <span className="phase-state">Needs brief</span>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  ) : <p className="empty-state">No candidates qualified for the current plan.</p>}
+                  {candidatePlan.rejected.length > 0 && (
+                    <div className="rejected-list">
+                      <strong>Rejected opportunities</strong>
+                      {candidatePlan.rejected.map((item, index) => <p key={`${item.keyword}-${index}`}>{item.keyword} — {item.reason}</p>)}
+                    </div>
+                  )}
+                  <p className="method-note">These are planning proposals only. No URL is reserved, no content is generated, and no approval, database write or publishing action occurs.</p>
+                </section>
               )}
               <p className="method-note">Clustering is a local lexical estimate, not live SERP analysis or verified search-demand data. Results are held in this browser session only and are not saved to a database.</p>
             </div>
