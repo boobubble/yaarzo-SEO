@@ -30,6 +30,8 @@ describe("intent classification", () => {
     expect(classifySearchIntent("join online community")).toBe("transactional");
     expect(classifySearchIntent("Yaarzo official website")).toBe("navigational");
     expect(classifySearchIntent("how to make new friends")).toBe("informational");
+    expect(classifySearchIntent("guide to online chat rooms")).toBe("informational");
+    expect(classifySearchIntent("chat rooms to make friends")).toBe("community");
   });
 });
 
