@@ -19,6 +19,7 @@ jobs:
       - name: Update npm to current stable major
         run: npm install --global npm@11
       - run: npm install --no-audit --no-fund
+      # TanStack Start generates routeTree.gen.ts during the Vite build.
+      - run: npm run build
       - run: npm run typecheck
       - run: npm run test
-      - run: npm run build
