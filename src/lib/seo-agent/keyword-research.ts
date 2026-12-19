@@ -86,6 +86,8 @@ export function classifySearchIntent(keyword: string): SeoSearchIntent {
   const value = normalizeResearchKeyword(keyword);
   if (/\b(sign up|signup|join|register|download|login|log in|create account)\b/.test(value)) return "transactional";
   if (/\b(yaarzo|official|website|app)\b/.test(value)) return "navigational";
+  // Explicit question and learning modifiers outrank broad community terms.
+  if (/\b(how to|what is|why|guide|tutorial|tips for|ways to|learn how)\b/.test(value)) return "informational";
   if (/\b(community|communities|chat|chatroom|chat room|friends|friend making|meet people|group)\b/.test(value)) return "community";
   return "informational";
 }
