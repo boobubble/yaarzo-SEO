@@ -99,13 +99,6 @@ function similarity(left: string, right: string): number {
   return common / (a.size + b.size - common);
 }
 
-function sameMarket(a: SeoMarket, b: SeoMarket): boolean {
-  return a.scope === b.scope &&
-    (a.countryCode ?? "") === (b.countryCode ?? "") &&
-    (a.cityName ?? "") === (b.cityName ?? "") &&
-    a.locale.toLowerCase() === b.locale.toLowerCase();
-}
-
 function clusterLabel(keyword: string): string {
   return tokens(keyword).slice(0, 4).join(" ") || keyword;
 }
